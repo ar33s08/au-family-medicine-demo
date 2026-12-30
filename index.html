@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A&U Family Medicine · AI receptionist demo</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--ink:#17201d;--deep:#123c36;--deep2:#0b2a25;--paper:#f4f7f4;--mint:#dce8df;--sun:#f2c14e;--link:#2f6f8f;--muted:#5f6f68;--line:#cbd8d0;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Source Sans 3","Avenir Next","Segoe UI",sans-serif;line-height:1.55}
+a{color:var(--link)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,video:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+header.site{max-width:1240px;margin:0 auto;padding:22px 28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--deep)}
+.monogram{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--deep);color:#fff;font-family:"Bricolage Grotesque",sans-serif;font-size:19px;font-weight:800}
+.brand strong{font-family:"Bricolage Grotesque",sans-serif;font-size:18px;letter-spacing:-.2px}
+.brand small{display:block;color:var(--muted);font-size:13px;font-weight:400}
+nav{margin-left:auto;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav a{color:var(--deep);text-decoration:none;font-size:15px}
+nav a:hover{text-decoration:underline}
+nav .phone{background:var(--deep);color:#fff;padding:9px 14px;border-radius:8px}
+main{max-width:1240px;margin:0 auto;padding:0 28px 56px}
+.hero{display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;padding:34px 0 42px}
+.eyebrow{font-size:15px;color:var(--muted);margin-bottom:14px}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.08;margin:0}
+h1{font-size:58px;letter-spacing:-2px;color:var(--deep);max-width:13ch}
+h2{font-size:34px;letter-spacing:-.8px;color:var(--deep);margin-bottom:16px}
+h3{font-size:21px;color:var(--deep)}
+p{max-width:68ch}
+.lede{font-size:19px;color:#33443d;margin:18px 0 0}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;border:1px solid var(--deep);background:var(--deep);color:#fff;border-radius:9px;padding:12px 17px;font:inherit;font-size:15px;cursor:pointer;text-decoration:none}
+.btn.secondary{background:transparent;color:var(--deep)}
+.btn:hover{filter:brightness(.94)}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+.phone-stage{position:relative;min-height:520px;display:grid;place-items:center}
+.sun{position:absolute;width:360px;height:360px;border-radius:50%;background:var(--sun);opacity:.9;top:70px;left:50%;transform:translateX(-50%)}
+.phone{position:relative;width:min(390px,100%);background:var(--deep2);color:#fff;border-radius:28px;padding:22px;box-shadow:0 24px 60px rgba(11,42,37,.22);z-index:1}
+.phone .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.phone .top strong{font-family:"Bricolage Grotesque",sans-serif;font-size:18px}
+.phone .status{font-size:13px;color:#cfe0d7}
+.transcript{background:#fff;color:var(--ink);border-radius:16px;padding:16px;min-height:250px;font-size:15px}
+.transcript p{margin:0 0 12px}
+.transcript .who{font-weight:700;color:var(--deep)}
+.phone .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.phone button{background:#fff;color:var(--deep);border:1px solid #fff;border-radius:8px;padding:9px 11px;font:inherit;font-size:13px;cursor:pointer}
+.phone button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--deep2)}
+.ring{animation:ring 1.2s ease-in-out 1}
+@keyframes ring{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+section{padding:34px 0;border-top:1px solid var(--line)}
+.quote{font-family:"Bricolage Grotesque",sans-serif;font-size:30px;line-height:1.25;color:var(--deep);max-width:24ch;margin:0 0 24px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.badge{display:inline-block;background:var(--mint);color:var(--deep);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:13px}
+.service-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
+.service-grid a{display:block;padding:12px 0;border-bottom:1px solid var(--line);color:var(--deep);text-decoration:none;font-size:17px}
+.service-grid a:hover{text-decoration:underline}
+.video-wrap{max-width:920px}
+video{width:100%;border-radius:16px;background:#000;display:block}
+.visit{background:var(--deep);color:#fff;margin:34px -28px 0;padding:34px 28px}
+.visit h2,.visit h3{color:#fff}
+.visit a{color:#d8f0e4}
+.visit .muted{color:#cfe0d7}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.hours{width:100%;border-collapse:collapse;font-size:15px}
+.hours th,.hours td{text-align:left;padding:9px 6px;border-bottom:1px solid rgba(255,255,255,.18)}
+.hours th{font-weight:600;color:#d8f0e4}
+address{font-style:normal;font-size:16px}
+.big-phone{font-family:"Bricolage Grotesque",sans-serif;font-size:34px;color:#fff;text-decoration:none;letter-spacing:-.5px}
+footer{max-width:1240px;margin:0 auto;padding:22px 28px 40px;font-size:13px;color:var(--muted)}
+@media(max-width:900px){.hero,.two-col,.visit-grid{grid-template-columns:1fr}h1{font-size:44px}.phone-stage{min-height:auto;padding:20px 0}.sun{width:280px;height:280px;top:40px}nav{margin-left:0}.visit{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}main{padding-left:16px;padding-right:16px}header.site{padding-left:16px;padding-right:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring{animation:none}}
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="#top" aria-label="A&U Family Medicine demo home">
+    <span class="monogram" aria-hidden="true">A&U</span>
+    <span><strong>A&U Family Medicine</strong><small>Riverstone · Sugar Land, Texas</small></span>
+  </a>
+  <nav aria-label="Page sections">
+    <a href="#demo">Receptionist demo</a>
+    <a href="#doctor">Dr. Zaidi</a>
+    <a href="#services">Services</a>
+    <a href="#visit">Visit</a>
+    <a class="phone" href="tel:2818957703">281-895-7703</a>
+  </nav>
+</header>
+<main id="top">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">A pilot demo for A&U Family Medicine</div>
+      <h1>Your front desk, without the phone tag.</h1>
+      <p class="lede">A playful, caring AI receptionist for A&U Family Medicine. It answers after hours, helps with appointment requests, and routes anything uncertain to your staff.</p>
+      <div class="actions">
+        <a class="btn" href="#demo">Try the receptionist demo</a>
+        <a class="btn secondary" href="#video">Watch the playful video</a>
+      </div>
+      <p class="note">Demo concept only. Synthetic data is used; no patient information is collected on this page.</p>
+    </div>
+    <div class="phone-stage" id="demo">
+      <div class="sun" aria-hidden="true"></div>
+      <div class="phone ring" id="phone-demo">
+        <div class="top"><strong>A&U receptionist</strong><span class="status" id="demo-status">Ready for a synthetic call</span></div>
+        <div class="transcript" id="demo-transcript" aria-live="polite">
+          <p><span class="who">Receptionist:</span> Hi! This is a synthetic demo. Choose an action to see how A&U Family Medicine’s front desk could be supported.</p>
+        </div>
+        <div class="actions" aria-label="Receptionist demo actions">
+          <button type="button" data-action="answer" aria-pressed="false">Answer a call</button>
+          <button type="button" data-action="book" aria-pressed="false">Book appointment</button>
+          <button type="button" data-action="note" aria-pressed="false">Draft encounter note</button>
+          <button type="button" data-action="review" aria-pressed="false">Staff review</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="doctor">
+    <p class="quote">“Patients feel comfortable with him. Dr. Zaidi is approachable and personalizes treatment plans based on each patient’s unique needs.”</p>
+    <h2>Meet Dr. Hammad Zaidi</h2>
+    <div class="two-col">
+      <div>
+        <p>Hammad Zaidi, M.D. is an experienced family medicine physician at A&U Family Medicine in Sugar Land, Texas. He develops trust with patients and works hard to understand their unique situations and life events. He uses courteous, comprehensive, and respectful medical care when treating patients of all ages.</p>
+        <p>Dr. Zaidi completed his residency in family medicine at the Oklahoma University School of Medicine, Tulsa Campus. He is board-certified in family medicine and maintains his advanced credentials to stay up to date with the latest advances in medicine.</p>
+        <p>He offers diagnostic tests, joint injections, immunizations, hormone therapy, sick visits, and wellness exams. He also offers travel medicine for patients who have difficulty getting to his office.</p>
+      </div>
+      <div>
+        <p>Dr. Zaidi is an Assistant Clinical Professor at Sam Houston State University College of Osteopathic Medicine and the University of Houston Tilman J. Fertitta Family School of Medicine. He is affiliated with Houston Methodist Hospital, CHI St. Luke’s Hospital, and Memorial Hermann Hospital.</p>
+        <p>He is a designated Civil Surgeon by USCIS and currently accepts new patients. He is available after hours for added patient convenience.</p>
+        <div class="badges">
+          <span class="badge">Board-certified family medicine</span>
+          <span class="badge">Civil Surgeon by USCIS</span>
+          <span class="badge">Accepting new patients</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <h2>Care at A&U Family Medicine</h2>
+    <p>Patients with high blood pressure, high cholesterol, diabetes, congestive heart failure, asthma, allergies, obesity, and other chronic diseases can turn to Dr. Zaidi and his team for advanced, premium care. The practice also notes in-house skin energy testing and treatment, all insurances accepted, direct payment options, and walk-ins welcome.</p>
+    <div class="service-grid">
+      <a href="https://www.aufamilymedicine.com/services/family-medicine" target="_blank" rel="noopener">Family medicine</a>
+      <a href="https://www.aufamilymedicine.com/services/primary-care" target="_blank" rel="noopener">Primary care</a>
+      <a href="https://www.aufamilymedicine.com/services/high-cholesterol-high-blood-pressure" target="_blank" rel="noopener">High cholesterol &amp; high blood pressure</a>
+      <a href="https://www.aufamilymedicine.com/services/diabetes" target="_blank" rel="noopener">Diabetes</a>
+      <a href="https://www.aufamilymedicine.com/services/allergies-asthma" target="_blank" rel="noopener">Allergies &amp; asthma</a>
+      <a href="https://www.aufamilymedicine.com/services/weight-loss" target="_blank" rel="noopener">Weight loss</a>
+      <a href="https://www.aufamilymedicine.com/services/childrens-preventative-care" target="_blank" rel="noopener">Children’s preventative care</a>
+      <a href="https://www.aufamilymedicine.com/services/sports-medicine-and-sports-related-injuries" target="_blank" rel="noopener">Sports medicine and sports-related injuries</a>
+      <a href="https://www.aufamilymedicine.com/services/immigration-medical-examination" target="_blank" rel="noopener">Immigration medical examination</a>
+      <a href="https://www.aufamilymedicine.com/services/prp" target="_blank" rel="noopener">PRP</a>
+      <a href="https://www.aufamilymedicine.com/services/botox" target="_blank" rel="noopener">Botox</a>
+      <a href="https://www.aufamilymedicine.com/services/stem-cells" target="_blank" rel="noopener">Stem cells</a>
+    </div>
+  </section>
+
+  <section id="video">
+    <h2>See the playful demo</h2>
+    <p>This 38-second animated video shows the phone-tag story, the pets, and how the receptionist keeps calls moving.</p>
+    <div class="video-wrap">
+      <video controls preload="metadata" src="video/ai-receptionist-playful-demo.mp4">Your browser does not support embedded video. <a href="video/ai-receptionist-playful-demo.mp4">Download the demo video</a>.</video>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <h2>Visit A&U Family Medicine</h2>
+    <div class="visit-grid">
+      <div>
+        <h3>Office hours</h3>
+        <table class="hours">
+          <thead><tr><th scope="col">Day</th><th scope="col">Hours</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Monday–Thursday</th><td>9:00 am–5:00 pm</td></tr>
+            <tr><th scope="row">Friday</th><td>9:00 am–3:00 pm</td></tr>
+            <tr><th scope="row">Saturday</th><td>11:00 am–2:00 pm</td></tr>
+            <tr><th scope="row">Sunday</th><td>Closed</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3>Get in touch</h3>
+        <address>
+          A&U Family Medicine<br>
+          17034 University Blvd, #900<br>
+          Sugar Land, TX 77479<br><br>
+          <a class="big-phone" href="tel:2818957703">281-895-7703</a><br>
+          Fax: 281-207-6455<br>
+          Email: <a href="mailto:info@aufamilymedicine.com">info@aufamilymedicine.com</a>
+        </address>
+        <p class="muted"><a href="https://www.google.com/maps?z=15&t=m&hl=en-US&gl=US&mapclient=embed&q=17034+University+Blvd%2C+Sugar+Land%2C+TX+77479" target="_blank" rel="noopener">Driving directions</a> · <a href="https://www.aufamilymedicine.com/schedule" target="_blank" rel="noopener">Practice scheduling</a> · <a href="https://www.aufamilymedicine.com/contactus" target="_blank" rel="noopener">Contact form and SMS opt-in</a></p>
+        <p class="muted"><a href="https://twitter.com/AUFamilyMed" target="_blank" rel="noopener">Twitter</a> · <a href="http://facebook.com/AU-Family-Medicine-112550633488931" target="_blank" rel="noopener">Facebook</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  Demo concept created by Vexarin for evaluation and outreach. Not affiliated with A&U Family Medicine. Practice information is sourced from aufamilymedicine.com. Clinical questions and emergencies go to staff or 911 guidance.
+</footer>
+<script>
+const transcript=document.getElementById('demo-transcript');
+const status=document.getElementById('demo-status');
+const scripts={
+  answer:{status:'Synthetic incoming call · receptionist answered',html:'<p><span class="who">Caller:</span> Hi, I would like to make an appointment for a wellness exam.</p><p><span class="who">Receptionist:</span> Thank you for calling A&U Family Medicine. I can help with that. What service are you looking for, and do you have a preferred day and time?</p>'},
+  book:{status:'Synthetic appointment request · staff review required',html:'<p><span class="who">Receptionist:</span> I have an appointment request for a wellness exam with Dr. Zaidi. The caller prefers a weekday appointment.</p><p><span class="who">Staff review:</span> Confirm availability before the appointment is finalized.</p>'},
+  note:{status:'Synthetic encounter-note draft · staff review required',html:'<p><span class="who">Encounter-note draft:</span> Patient reports a routine wellness visit. Chief concern: preventive care and chronic-condition review. Assessment and plan require clinician review.</p><p><span class="who">Staff review:</span> No encounter note is finalized until a clinician approves it.</p>'},
+  review:{status:'Staff review checklist',html:'<p><span class="who">Staff review:</span></p><p>☐ Transcript reviewed<br>☐ Appointment confirmed<br>☐ Message routed to the correct staff member<br>☐ Emergency or clinical concern escalated when needed</p>'}
+};
+document.querySelectorAll('[data-action]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    document.querySelectorAll('[data-action]').forEach(b=>b.setAttribute('aria-pressed','false'));
+    button.setAttribute('aria-pressed','true');
+    const item=scripts[button.dataset.action];
+    status.textContent=item.status;
+    transcript.innerHTML=item.html;
+  });
+});
+</script>
+</body>
+</html>
